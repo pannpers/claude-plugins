@@ -24,3 +24,7 @@ claude plugin install <plugin>@pannpers-plugins   # e.g. go@pannpers-plugins
 ```
 
 On claude.ai: **Customize > Plugins > Add > Add marketplace**, then enter `pannpers/claude-plugins`.
+
+## Versions
+
+No `plugin.json` sets a `version`, so Claude Code versions each plugin by the commit and a merge reaches users on their next update. With a `version` set, users stay on their cached copy until the string changes ([versions and updates](https://code.claude.com/docs/en/plugins/loading)).
