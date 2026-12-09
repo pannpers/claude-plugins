@@ -1,7 +1,6 @@
 {
   "name": "protobuf",
   "description": "Designing Protocol Buffers APIs along Google AIP, and evolving schemas safely with protovalidate and the buf CLI (lint, format, breaking)",
-  "version": "0.1.0",
   "author": {
     "name": "pannpers"
   },
