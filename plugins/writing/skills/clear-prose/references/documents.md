@@ -7,7 +7,7 @@ A document is read by someone who has seen neither the code nor the discussion t
 Write two short lists in your notes before you touch the text.
 
 1. **The reader's questions, in order.** What a first-time reader asks first, next and last (what is this, who takes part, what does it handle, how does it run, what can go wrong). Each section answers one question, in that order. The section heading states its answer, not only its topic.
-2. **The terms.** For every term the document relies on: where it is first used and where it is defined. The definition comes first, or in the same place. A term with no definition yet is a gap: define it, or do not use it.
+2. **The terms.** For every term the document relies on: where it is first used and where it is defined. A label in a figure, a table cell or a heading is a use too, and readers look at a figure before the paragraph under it. The definition comes before the first use, or in the same sentence. A term with no definition yet is a gap: define it, or do not use it.
 
 Open the document with its purpose (what the reader can do with it), what the thing it describes is, the order of its sections and why that order, and how to read any notation it uses. A section that lists what the document leaves out says why (another document covers it, it is out of scope).
 
@@ -31,6 +31,6 @@ A change made where it happens to fit (a new row at the end of a table, a paragr
 
 ## Check before handing it over
 
-1. **Read the finished document from top to bottom as a first-time reader.** At each term, ask whether it was defined above. At each section, ask whether its first sentences tell you why you are reading it now.
+1. **Read the finished document from top to bottom as a first-time reader.** At each term, in the text or in a figure, ask whether it was defined above. At each section, ask whether its first sentences tell you why you are reading it now.
 2. **Ask a reader who did not write it.** When another model or a colleague is available, give it the finished document only (not your intent or the diff) and ask for objections: terms used before their definition, breaks in the flow, figures that disagree with the text, sections that answer two questions. Check each objection against the document before acting on it.
 3. **Check every copy.** A document that is also published elsewhere (a hosted page, a wiki, a shared artifact) is not updated until that copy is.
