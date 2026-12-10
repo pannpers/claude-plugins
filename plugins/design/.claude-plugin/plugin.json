@@ -1,0 +1,9 @@
+{
+  "name": "design",
+  "description": "Review and revise software designs without patching objections one by one: find the premise behind several objections, verify premises with real data, and count rules and exceptions before and after each change",
+  "author": {
+    "name": "pannpers"
+  },
+  "repository": "https://github.com/pannpers/claude-plugins",
+  "license": "MIT"
+}

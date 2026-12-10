@@ -39,6 +39,11 @@
       "name": "writing",
       "source": "./plugins/writing",
       "description": "Write and revise prose for human readers in any language: explain the point concretely first, then tighten it without losing meaning or conditions"
+    },
+    {
+      "name": "design",
+      "source": "./plugins/design",
+      "description": "Review and revise software designs without patching objections one by one: find the premise behind several objections, verify premises with real data, and count rules and exceptions before and after each change"
     }
   ]
 }
