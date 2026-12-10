@@ -118,7 +118,7 @@ Run the fetch script of `react-review`, which collects all three and leaves out 
 bash "${CLAUDE_PLUGIN_ROOT}/skills/react-review/scripts/fetch-comments.sh" --pr <number>
 ```
 
-If anything is unanswered, read `${CLAUDE_PLUGIN_ROOT}/skills/react-review/SKILL.md` and follow it. It presents a plan and waits for the user's approval before it changes code. After its fixes are pushed, go back to watching CI.
+If anything is unanswered, read `${CLAUDE_PLUGIN_ROOT}/skills/react-review/SKILL.md` and follow it. It plans the response first, and waits for the user's approval only when this pull request is not your own assigned work. After its fixes are pushed, go back to watching CI.
 
 ### Merge gate
 

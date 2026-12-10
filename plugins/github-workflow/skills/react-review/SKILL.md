@@ -1,6 +1,6 @@
 ---
 name: react-review
-description: Use this skill for any request to act on review comments left on a GitHub pull request, including the simplest one: "address/handle the review comments on PR #N" ("PR のレビューコメントに対応して"). This also covers narrower or longer versions of that request: triaging comments from humans or bots (CodeRabbit, Copilot), working on a single quoted criticism and proposing how to respond, fixing the valid ones and pushing, and replying in each thread until none is left unanswered. The skill fetches every comment, judges each on its merits, gets the user to approve a plan, then commits, pushes and replies. When review comments drive the work, use this skill instead of the general pull-request or commit skills. Do not use it to review a PR yourself, summarize issue discussions, analyze past review trends, debug CI, or answer GitHub API questions.
+description: Use this skill for any request to act on review comments left on a GitHub pull request, including the simplest one: "address/handle the review comments on PR #N" ("PR のレビューコメントに対応して"). This also covers narrower or longer versions of that request: triaging comments from humans or bots (CodeRabbit, Copilot), working on a single quoted criticism and proposing how to respond, fixing the valid ones and pushing, and replying in each thread until none is left unanswered. The skill fetches every comment, judges each on its merits, plans the response (and gets the user to approve it, unless the pull request is the assigned work of an autonomous task), then commits, pushes and replies. When review comments drive the work, use this skill instead of the general pull-request or commit skills. Do not use it to review a PR yourself, summarize issue discussions, analyze past review trends, debug CI, or answer GitHub API questions.
 ---
 
 # Respond to PR review feedback
@@ -37,9 +37,12 @@ For each comment, read the code it points at and answer:
 
 Then classify it with the table in `${CLAUDE_SKILL_DIR}/references/reply-templates.md`. Informational comments that ask for nothing (a bot's walkthrough summary, a coverage report) need no reply; list their IDs, one per line, in `$OUTDIR/no-reply.txt`.
 
-Write the plan following `${CLAUDE_SKILL_DIR}/references/plan-template.md`, put the whole plan in your message to the user (not just a path: `$OUTDIR` is a temporary directory they would have to dig out), and stop until they approve it. Also save it to `$OUTDIR/react-review-plan.md` so that you can work from it after approval. The user knows the intent behind the code and the priorities better than the reviewer or you do, so a fix that goes in without their approval may need reverting.
+Write the plan following `${CLAUDE_SKILL_DIR}/references/plan-template.md` and save it to `$OUTDIR/react-review-plan.md`. Then:
 
-## 3. Implement the approved plan
+- **Your own pull request in a task you were assigned to carry to merge** (the user's or the project's instructions say to work autonomously and merge): do not wait. Implement the plan. Ask first only about a comment whose fix would change behaviour or scope the user agreed to, and keep working on the others meanwhile.
+- **Otherwise** (the user asked you to handle the comments on a pull request): put the whole plan in your message to the user (not just a path: `$OUTDIR` is a temporary directory they would have to dig out), and stop until they approve it. The user knows the intent behind the code and the priorities better than the reviewer or you do, so a fix that goes in without their approval may need reverting.
+
+## 3. Implement the plan
 
 Work in this order: bugs, security issues and breaking changes first; then correctness, performance and reliability; then readability; then minor polish. Commit each related group of fixes on its own (the repository's checks run as in the pull-request skill: when a commit hook runs them, do not run them yourself first), so that each reply can point at the commit that answers it. Push when done.
 
