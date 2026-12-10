@@ -13,7 +13,7 @@ A Claude Code plugin marketplace with general-purpose skills.
 | [web-frontend](plugins/web-frontend) | Aurelia 2, CUBE CSS, modern CSS with Baseline checks, semantic HTML and accessibility, and PWAs. |
 | [postgres](plugins/postgres) | PostgreSQL schema design and migrations that do not lock out a running application. |
 | [design](plugins/design) | Design review without patching objections one by one: verify premises with real data, fix the premise behind several objections, count rules and exceptions before and after. |
-| [writing](plugins/writing) | Prose for human readers in any language: explain the point concretely first, then shorten it without losing meaning or conditions. |
+| [writing](plugins/writing) | Prose for human readers in any language, from chat replies to structured documents: explain the point concretely first, then shorten it without losing meaning or conditions. A change to a document re-plans its reading order instead of being inserted where it fits. |
 
 ## Install
 
