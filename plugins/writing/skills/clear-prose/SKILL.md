@@ -9,7 +9,7 @@ Text written short from a vague idea tends to drop causes, conditions and subjec
 
 Scale the effort to the text. For a two-line commit message or chat reply, run the steps in your head; for a design doc or a pull request description, work through them deliberately.
 
-**For a document with sections** (a design doc, an architecture page, a README, a runbook, a spec, a long pull request description), and for any change to an existing one, also read [references/documents.md](references/documents.md) before you write. It covers the reading order, where each term is defined, and how to change a document without patching it.
+**For a document with sections** (a design doc, an architecture page, a README, a runbook, a spec, a long pull request description), and for any change to an existing one, also read [references/documents.md](references/documents.md) before you write. It covers the reading order, where each term is defined, how to change a document without patching it, and the checklist the finished document must pass before anyone else reads it. Also use that checklist when you review a document someone else wrote.
 
 ## Steps
 
@@ -46,6 +46,8 @@ The examples show how to turn an abstract word into the action behind it. Take t
 ## Output
 
 Show the finished text first. Share drafts or the reasoning behind them only when asked. When editing, change only the source and the range the user named, keep any changes the user already made, and make the text, tables, figures and notes agree with each other. If you could not confirm that a save or display succeeded, say so separately. For a review or a consultation, stop at a proposal and say that nothing was applied.
+
+A pull request description, a summary comment or a report in chat states the current result and what the reader has to do. Leave out the history of how it got there and lists of changed files; the commits hold those.
 
 When another skill or a project rule sets the format of the text (a pull request template, a commit message convention, a required language), follow that format and apply these steps to the prose inside it.
 
