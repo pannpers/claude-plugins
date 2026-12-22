@@ -28,13 +28,7 @@ Use the scripts rather than ad hoc `gh api` pipelines: they paginate, which a si
 
 ## 2. Judge each comment and plan
 
-For each comment, read the code it points at and answer:
-
-1. Is the claim correct?
-2. Is the current code actually worse, or is it intentional and right?
-3. Is the suggested fix the best one, or is there a simpler or safer alternative?
-4. What else could the change break: tests, public API, other open work?
-5. Is it in scope for this PR, or better as a follow-up?
+For each comment, read the code it points at. Decide whether the claim is correct, whether the current code is intentional, whether a simpler or safer fix exists than the one suggested, and whether it belongs in this PR.
 
 Then classify it with the table in `${CLAUDE_SKILL_DIR}/references/reply-templates.md`. Informational comments that ask for nothing (a bot's walkthrough summary, a coverage report) need no reply; list their IDs, one per line, in `$OUTDIR/no-reply.txt`.
 
@@ -45,7 +39,7 @@ Write the plan following `${CLAUDE_SKILL_DIR}/references/plan-template.md` and s
 
 ## 3. Implement the plan
 
-Work in this order: bugs, security issues and breaking changes first; then correctness, performance and reliability; then readability; then minor polish. Commit each related group of fixes on its own (the repository's checks run as in the pull-request skill: when a commit hook runs them, do not run them yourself first), so that each reply can point at the commit that answers it. Push when done.
+Commit each related group of fixes on its own (the repository's checks run as in the pull-request skill: when a commit hook runs them, do not run them yourself first), so that each reply can point at the commit that answers it. Push when done.
 
 ## 4. Reply where the comment was made
 

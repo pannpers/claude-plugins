@@ -1,13 +1,12 @@
 ---
 name: proto-schema-toolchain
-description: Changing Protocol Buffers schemas safely and running the buf toolchain. Use it whenever you add, remove, renumber or retype a field, reserve numbers, add protovalidate rules (buf.validate) to a .proto file, edit buf.yaml or buf.gen.yaml, or run or fix buf lint, buf format and buf breaking failures, including in CI.
+description: >-
+  Safe Protocol Buffers schema changes and the buf toolchain. Use it when you add, remove, rename or retype a field, write protovalidate rules, edit buf.yaml or buf.gen.yaml, or fix buf lint, format or breaking failures.
 ---
 
 # Protocol Buffers schemas and buf
 
-The protobuf language guide, the protovalidate rules and the buf docs define the details. This skill is about keeping existing clients working while the schema changes, and about checking that with buf.
-
-The repository's own rules come first. Read AGENTS.md (or CLAUDE.md), `buf.yaml` and `buf.gen.yaml`, and the CI workflow that runs buf, and follow them. In particular, check whether code generation runs locally or only in CI.
+The repository's own rules (`AGENTS.md`, `buf.yaml`, `buf.gen.yaml`, the CI workflow that runs buf) win over this skill. Check first whether code generation runs locally or only in CI.
 
 ## Read the source of truth
 
@@ -25,28 +24,18 @@ buf's rule names and categories change between buf versions, so list them with t
 
 ## Changing a schema
 
-- **Field numbers are the wire format.** Never reuse or change a number, and when you remove a field, `reserved` both its number and its name, so that nobody reuses them later and old data is still read correctly. Numbers 1 to 15 encode in one byte and 16 to 2047 in two; give the low numbers to fields that are set most often.
-- **Changing a field's type** is safe only between types the language guide lists as compatible (for example `int32`, `uint32`, `int64`, `uint64` and `bool`; `sint32` and `sint64` only with each other). Anything else needs a new field.
-- **Renaming** a field keeps the binary format but breaks JSON and generated code; treat it as a breaking change for clients that use either.
-- **Presence**: mark a scalar `optional` when the client must be able to tell "not set" from the zero value.
-- **Generated plugins**: before adding a remote plugin to `buf.gen.yaml`, check that it exists and which versions it has (`buf registry plugin info <name>`), and generate with the same major version of the runtime library that the consuming code uses.
+- **Removing a field**: `reserved` both its number and its name.
+- **Changing a type** is safe only between types the language guide lists as compatible; anything else needs a new field.
+- **Renaming** keeps the binary format but breaks JSON and generated code.
+- **Generated plugins**: check that a remote plugin exists and its versions (`buf registry plugin info <name>`), and generate with the same major version of the runtime library that the consuming code uses.
 
 ## Validation rules
 
-- Use the built-in rules (`string.email`, `string.uuid`, `string.uri`, `min_len`, `max_len`, `gt`, `lte`) instead of a regular expression for the same thing. They are easier to read and behave the same in every language's validator.
-- Give every string an upper bound (`max_len`), so that the server never has to handle an unbounded value.
+- Use the built-in rules (`string.email`, `string.uuid`, `string.uri`) instead of a regular expression, and CEL (`option (buf.validate.message).cel`) for rules that compare fields.
+- Give every string a `max_len`.
 - To skip validation on an unset optional field, use `ignore = IGNORE_IF_ZERO_VALUE`; older names such as `IGNORE_IF_UNPOPULATED` are removed.
-- Express rules that compare fields with CEL (`option (buf.validate.message).cel`).
-- Adding a rule, or tightening one, can reject requests that were valid before. Treat it as a breaking change for existing clients.
+- Adding or tightening a rule can reject requests that were valid before: treat it as a breaking change.
 
 ## Verify before you hand over
 
-Run the repository's own targets if it has them (`make lint`, `make breaking`, the CI workflow). Otherwise:
-
-```bash
-buf format -d --exit-code
-buf lint
-buf breaking --against '.git#branch=main'
-```
-
-If `buf breaking` fails on purpose (an intended breaking change), say so and follow the repository's process for it rather than changing the check. Report which commands you ran and their result.
+Run the repository's targets, otherwise `buf format -d --exit-code`, `buf lint` and `buf breaking --against '.git#branch=main'`. When `buf breaking` fails on purpose, say so and follow the repository's process instead of changing the check.

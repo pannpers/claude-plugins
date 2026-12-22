@@ -1,13 +1,12 @@
 ---
 name: web-html-a11y
-description: Writing semantic, accessible HTML and interactive widgets. Use it whenever you write or edit HTML markup or a component template and choose elements or landmarks, add ARIA roles, states or labels, build an interactive widget (dialog, menu, tabs, combobox, disclosure, tooltip, carousel, listbox), handle keyboard navigation or focus, write a form with labels and error messages, add images (alt text, srcset, sizes, picture, lazy loading) or video, or review markup for accessibility (WCAG, screen readers, contrast).
+description: >-
+  Accessible HTML and interactive widgets, with the APG and MDN sources. Use it when you write or review markup or a component template: dialogs, menus, tabs, comboboxes, forms, focus and keyboard handling, ARIA, images, contrast.
 ---
 
 # Semantic HTML and accessibility
 
-The HTML standard, WCAG and the WAI-ARIA Authoring Practices Guide (APG) define the details. This skill is about choosing the element, and proving that the result works with a keyboard and a screen reader.
-
-The repository's own rules come first. Read AGENTS.md (or CLAUDE.md) and the existing components for dialogs, forms and buttons, and reuse them instead of building a second version.
+The repository's own rules (`AGENTS.md`, `CLAUDE.md`, the linter configuration) and the code next to yours win over this skill. Reuse the existing dialogs, forms and buttons instead of building a second version.
 
 ## Read the source
 
@@ -24,14 +23,11 @@ Check browser support for newer elements and attributes (`<dialog>` with `closed
 
 ## Decisions
 
-- **Native element first.** A `<button>`, `<a href>`, `<dialog>`, `<details>`, `<select>` or `<input>` brings keyboard handling, focus and the accessible role for free. A `div` with a click handler has none of these; ARIA adds the role but none of the behaviour.
-- **No ARIA is better than wrong ARIA.** Add a role or state only when no element provides it, and then implement every keyboard interaction the APG pattern lists.
-- **Every control has an accessible name** from visible text, a `<label>`, or `aria-label` when there is no visible text. Placeholder text is not a label.
-- **Structure**: one `<main>`, landmarks (`header`, `nav`, `footer`) for the page regions, and headings in order, so that screen-reader users can jump through the page.
-- **Focus**: every interactive element is reachable with Tab and shows a visible focus indicator. A dialog moves focus in when it opens and returns it to the opener when it closes; the modal `<dialog>` with `showModal()` does both.
-- **Forms**: associate each error message with its field (`aria-describedby`), mark invalid fields (`aria-invalid`), and do not rely on colour alone.
-- **Images**: `alt` describes what the image says in context, `alt=""` for decoration. Give `width` and `height` (or `aspect-ratio`) to prevent layout shift, `srcset` with `sizes` for responsive images, and `loading="lazy"` only below the fold; the largest image above the fold gets `fetchpriority="high"` instead.
-- **Contrast**: text meets WCAG 2.2 AA (4.5:1, 3:1 for large text and for focus indicators and control boundaries).
+- **Native element first.** ARIA adds a role but none of the behaviour. When no element fits, implement every keyboard interaction the APG pattern lists.
+- **Focus**: a dialog moves focus in when it opens and returns it to the opener when it closes; the modal `<dialog>` with `showModal()` does both.
+- **Forms**: tie each error message to its field (`aria-describedby`, `aria-invalid`); a placeholder is not a label.
+- **Images**: set `width` and `height` or `aspect-ratio`. `loading="lazy"` only below the fold; the largest image above it gets `fetchpriority="high"`.
+- **Contrast**: WCAG 2.2 AA, including 3:1 for focus indicators and control boundaries.
 
 ## Verify before you hand over
 
