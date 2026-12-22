@@ -1,6 +1,7 @@
 ---
 name: gh-issue-creator
-description: Create a well-scoped GitHub issue with gh, from the repository's issue template when there is one, assigned to yourself, after checking for duplicates; then, when work starts now, a feature branch linked to it. Use it when the user asks to create, file or open an issue or ticket ("issue 作って", "file a bug for this", "start a ticket and a branch"), to kick off a new feature or fix as a tracked task, or right after a spec or plan is finalized and implementation is about to begin. Do not use it for everyday work on a branch that already exists.
+description: >-
+  Create a GitHub issue with gh from the repository's template, after checking for duplicates, and a linked branch when work starts now. Use it when the user asks to open an issue or ticket ("issue 作って", "file a bug for this") or a finished plan becomes a tracked task. Not for work on a branch that already exists.
 ---
 
 # Create a GitHub issue

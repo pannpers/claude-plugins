@@ -1,6 +1,7 @@
 ---
 name: release-management
-description: Cut a Semantic Versioning release on GitHub. Choose the version bump from the commits since the last tag, update the version files and changelog, create an annotated tag and a GitHub Release with gh, after checking which CI workflows a tag or release would trigger. Use it only when the user explicitly asks to release, tag a version, cut vX.Y.Z or publish a package ("リリースして", "tag v2.1.0"); not for ordinary commits, and not for discussing version bumps inside a PR.
+description: >-
+  Cut a Semantic Versioning release on GitHub: choose the bump, update version files and changelog, tag, and create the GitHub Release. Use it only when the user explicitly asks to release, tag a version or publish a package ("リリースして", "tag v2.1.0").
 user-invocable: false
 ---
 
