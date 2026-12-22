@@ -4,7 +4,7 @@ Read this when you call `mermaid.initialize()` yourself: an HTML report or an Ar
 
 ## Defaults since v12
 
-Since v12.0.0 the theme, the look and the layout have per-type defaults (`config/theming.md`, "Per-diagram defaults", and `config/layouts.md` on the same raw URL base, under `docs/config/`):
+Since v12.0.0 the theme, the look and the layout have per-type defaults (`theming.md`, "Per-diagram defaults", and `layouts.md`, both under `https://raw.githubusercontent.com/mermaid-js/mermaid/develop/packages/mermaid/src/docs/config/`):
 
 - `flowchart`, `sequenceDiagram`, `classDiagram`, `stateDiagram`, `erDiagram`, `requirementDiagram`, `usecase-beta`, `venn-beta`, `swimlane-beta` and `agentflow-beta` default to the `redux-color` theme and the `neo` look. Every other type keeps `default` and `classic`.
 - The `layout` option applies only to flowchart, state, class, ER, requirement, use case and agentflow diagrams, and those are laid out with ELK by default. `look` changes those and `sequenceDiagram`; it did not change `venn-beta` or `pie`, so do not count on it for other types (checked by rendering on 12.2.0). The ELK default was checked (rendered on 12.2.0 with and without `layout: elk`: identical output; `theming.md` still says `dagre`, which is out of date).
