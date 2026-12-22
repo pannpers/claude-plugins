@@ -5,7 +5,7 @@ description: Use this skill whenever the user wants code changes to land through
 
 # Pull request
 
-The workflow is: commit, rebase, push, review the branch, create the PR, then a readiness loop (CI, conflicts, review findings) until the PR is merge-ready.
+The workflow is: commit, rebase, push, review the branch unless a commit hook already did, create the PR, then a readiness loop (CI, conflicts, review findings) until the PR is merge-ready.
 
 Two steps below hand over to other skills in this plugin. At those steps, read the named file before you continue: a skill that is only mentioned by name tends to be skipped, and then its rules are not applied.
 
@@ -51,12 +51,12 @@ Skip the rebase when the base is another unmerged feature branch; rebasing onto 
 - After a rebase: `git push --force-with-lease` (it refuses to overwrite commits someone else pushed in the meantime, which a plain `--force` would destroy)
 - Otherwise: `git push`
 
-## 5. Review the branch before opening the PR
+## 5. Make sure the branch has been reviewed once
 
-Review the whole branch diff once, before anyone else sees it. Doing it here rather than on every commit covers the same changes for a fraction of the cost, and it still happens before reviewers or CI spend time on the PR.
+The code needs one review before the PR opens, and only one.
 
-- In Claude Code, invoke the `code-review` skill on the branch (for example `/code-review <branch>`).
-- Without it, read the full `git diff <base>...HEAD` yourself (the patch, not only `--stat`) and check it against the repository's conventions (AGENTS.md, CLAUDE.md) for bugs, missing tests, docs that no longer match the code, and leftover debug code.
+- **When a hook already reviews every commit** (its message after `git commit` says that a commit review started), that is the review: answer its findings, and do not run another one here.
+- **Otherwise** review the whole branch diff once. In Claude Code, invoke the `code-review` skill on the branch (for example `/code-review <branch>`). Without it, read the full `git diff <base>...HEAD` (the patch, not only `--stat`) and check it against the repository's conventions (AGENTS.md, CLAUDE.md) for bugs, missing tests, docs that no longer match the code, and leftover debug code.
 
 Fix what the review finds, commit, push, and mention any finding you chose not to fix in the PR body.
 
