@@ -88,10 +88,10 @@ Tie-breakers:
 
 ## Step 3: Read the official page for the syntax
 
-Fetch the page's Markdown source. It is the exact text (WebFetch would summarize it), and every feature heading carries the version it needs, such as "(v11.16.0+)":
+Fetch the page's Markdown source from the release tag of the version that will draw the diagram (step 4; 12.3.0 covers GitHub and the pages you write). It is the exact text (WebFetch would summarize it), and every feature heading carries the version it needs, such as "(v11.16.0+)":
 
 ```bash
-curl -sL https://raw.githubusercontent.com/mermaid-js/mermaid/develop/packages/mermaid/src/docs/syntax/<slug>.md -o <slug>.md
+curl -sfL https://raw.githubusercontent.com/mermaid-js/mermaid/mermaid@12.3.0/packages/mermaid/src/docs/syntax/<slug>.md -o <slug>.md
 ```
 
 Some pages run past 1,000 lines (flowchart, sequenceDiagram); read the first example and the list of headings rather than loading the whole page:
@@ -100,7 +100,7 @@ Some pages run past 1,000 lines (flowchart, sequenceDiagram); read the first exa
 grep -n '^#' <slug>.md      # the page's feature list; a heading such as "(v11.3.0+)" names the version it needs
 ```
 
-Use a feature (node shapes, participant types, icons, subgraphs) when it tells the reader something, not to decorate, and check its version against the renderer (step 4): the source is the `develop` branch, so it can describe a feature newer than the latest release. To give the user a link, use `https://mermaid.ai/open-source/syntax/<slug>.html`.
+Use a feature (node shapes, participant types, icons, subgraphs) when it tells the reader something, not to decorate. Do not read the `develop` branch: since 2026-12-16 it documents v13, which these renderers do not run. From tag `mermaid@13.0.0` on, the pages are under `packages/docs/`. To give the user a link, use `https://mermaid.ai/open-source/syntax/<slug>.html`.
 
 ## Step 4: Check the renderer's version
 
@@ -109,8 +109,8 @@ A diagram that the renderer cannot parse shows as an error box, so the type has 
 | Where it renders | Mermaid version | What to do |
 |---|---|---|
 | HTML page or report you write | You choose: import a pinned version from cdn.jsdelivr.net (or read the `mermaid@` import of the template you use) | Use any type up to that version. |
-| Artifact page | You choose: import a pinned version from cdn.jsdelivr.net, at least two weeks old per the artifact rules (12.2.0 as of 2026-11-05; `npm view mermaid time` lists release dates) | Pin it and use types up to it. |
-| GitHub (PR, issue, README, wiki) | Not published, but readable from GitHub's viewer bundle: 12.2.0 on 2026-11-05 (latest release 12.3.0) | Check it when you need a type newer than v11.0: `curl -sL https://viewscreen.githubusercontent.com/markdown/mermaid \| grep -o 'mermaidMarkdown-[^"]*\.js'`, fetch that file from `https://viewscreen.githubusercontent.com/static/assets/`, and `grep -o 'renderer.draw([^)]*)'` prints the version. |
+| Artifact page | You choose: import a pinned version from cdn.jsdelivr.net, at least two weeks old per the artifact rules (`npm view mermaid time` lists release dates) | Pin 12.3.0. Before you move to v13, read `packages/docs/config/migration.md` at its tag: it renames the default themes and changes how labels are drawn. |
+| GitHub (PR, issue, README, wiki) | Not published, but readable from GitHub's viewer bundle: 12.3.0 on 2026-12-22 | Check it when you need a type newer than v11.0: `curl -sL https://viewscreen.githubusercontent.com/markdown/mermaid \| grep -o 'mermaidMarkdown-[^"]*\.js'`, fetch that file from `https://viewscreen.githubusercontent.com/static/assets/`, and `grep -o 'renderer.draw([^)]*)'` prints the version. |
 | Claude Docs | Follow the docs `topic.diagram` guide: it draws new pictures as SVG widgets and edits an existing ```mermaid block in place | Use this skill's step 1 and step 2 to choose the picture, and the docs guide to draw it. |
 | Anywhere else (VS Code preview, Notion, a static site) | Unknown | Treat it like GitHub. |
 
