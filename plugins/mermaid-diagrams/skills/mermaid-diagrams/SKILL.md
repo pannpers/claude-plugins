@@ -1,17 +1,18 @@
 ---
 name: mermaid-diagrams
-description: Choose the Mermaid diagram type that fits the information, then write it from the current official syntax page and check that it renders. Mermaid has 30+ diagram types (sankey, xychart, treemap, venn, ishikawa, radar, quadrantChart, packet, architecture, block, treeView, timeline, kanban, gitGraph, requirement, usecase, wardley and more), but the habit is to reach for flowchart, sequenceDiagram or stateDiagram for everything. Use this skill every time you are about to write a ```mermaid block or an HTML pre element with class "mermaid" — in an HTML report, an Artifact page, a GitHub PR, issue, README or other Markdown file, or a design doc — and whenever the user asks for a diagram, chart, 図, 図解, フロー図 or 可視化, even if they name no diagram type.
+description: >-
+  Choose the Mermaid diagram type that fits the information (30+ types, not only flowchart and sequence), write it from the current official syntax page, and check that it renders. Use it every time you write a ```mermaid block or a "mermaid" pre element, and when the user asks for a diagram, chart, 図, 図解, フロー図 or 可視化.
 ---
 
 # mermaid-diagrams
 
-This skill is an index. It holds only what the official documentation does not tell you: which diagram type fits which shape of information, which features of a type are worth using, which renderer runs which Mermaid version and decides the theme, and how to check a diagram before you hand it over. For syntax, read the official page each time (step 3). Mermaid releases often (v12 shipped in September 2026 and new types arrive in minor releases), so syntax copied into a skill goes stale; the official pages also say in each heading which version a feature needs.
+This skill holds only what the official documentation does not tell you: which type fits which information, which renderer runs which version, and how to check a diagram. Read the syntax from the official page each time (step 3): Mermaid releases often, and remembered syntax is out of date.
 
 ## Step 1: Name the question the diagram answers
 
 Write down, in one line, what the reader should be able to answer after a glance. The type follows from that question, not from the subject. "How does the payment flow work?" can be a sequence (who calls whom, in order), a state machine (what states a payment passes through) or a sankey (where the money goes) — each answers a different question.
 
-If no type fits the question better than a table or two sentences, use the table or the sentences. A diagram earns its place when it shows order, branching, proportion, overlap or position that prose would flatten.
+If a table or two sentences answer the question as well, use them.
 
 ## Step 2: Pick the type
 
@@ -99,7 +100,7 @@ Some pages run past 1,000 lines (flowchart, sequenceDiagram); read the first exa
 grep -n '^#' <slug>.md      # the page's feature list; a heading such as "(v11.3.0+)" names the version it needs
 ```
 
-The headings are the menu of what the type can say. Recent releases added features that carry information a plain box-and-arrow diagram leaves to the labels: flowchart node shapes for a database, document, queue or decision, sequence participant types (`actor`, `database`, `queue`, `boundary`), icons in architecture diagrams, subgraphs in ER diagrams, step-by-step flow animation. Use a feature when it tells the reader something (this node is a datastore, this participant is a person); skip it when it only decorates. Read the section of each feature you use, then check its version against the renderer (step 4). The rendered page is `https://mermaid.ai/open-source/syntax/<slug>.html`; link to it when the user wants a reference. The source is the `develop` branch, so it can describe a feature newer than the latest release — check the version in the heading against the renderer (step 4).
+Use a feature (node shapes, participant types, icons, subgraphs) when it tells the reader something, not to decorate, and check its version against the renderer (step 4): the source is the `develop` branch, so it can describe a feature newer than the latest release. To give the user a link, use `https://mermaid.ai/open-source/syntax/<slug>.html`.
 
 ## Step 4: Check the renderer's version
 
@@ -117,36 +118,24 @@ If the best type is too new for the renderer, take the next best type from step 
 
 ## Step 5: Leave the appearance to the renderer, or set it where you own the page
 
-Since v12.0.0 the theme, the look and the layout have per-type defaults (`config/theming.md`, "Per-diagram defaults", and `config/layouts.md` on the same raw URL base, under `docs/config/`):
-
-- `flowchart`, `sequenceDiagram`, `classDiagram`, `stateDiagram`, `erDiagram`, `requirementDiagram`, `usecase-beta`, `venn-beta`, `swimlane-beta` and `agentflow-beta` default to the `redux-color` theme and the `neo` look. Every other type keeps `default` and `classic`.
-- The `layout` option applies only to flowchart, state, class, ER, requirement, use case and agentflow diagrams, and those are laid out with ELK by default. `look` changes those and `sequenceDiagram`; it did not change `venn-beta` or `pie`, so do not count on it for other types (checked by rendering on 12.2.0). The ELK default was checked (rendered on 12.2.0 with and without `layout: elk`: identical output; `theming.md` still says `dagre`, which is out of date).
-- A theme passed to `mermaid.initialize()` beats the per-type default, and a diagram's front matter beats both.
-
-What to do depends on who calls `mermaid.initialize()`:
-
 - **GitHub and other hosts you do not control**: write no `theme` in the diagram. GitHub passes `theme: "dark"` or `"default"` from the viewer's colour mode, so its diagrams get that theme with the `neo` look and ELK. A `theme` in front matter overrides that switch: `redux-color` on a dark GitHub page draws black arrows on the dark background. `look` and `layout` in front matter are safe there, but the defaults are usually what you want.
-- **A page you write (HTML report, Artifact)**: call `mermaid.initialize()` yourself with Mermaid 12 or later, with `redux-color` for light and `redux-dark-color` for dark. Setting it there also gives the types outside the list above the same palette, so one page does not mix two styles. Leave `look` and `layout` at their defaults unless the user asks. A theme name Mermaid does not know falls back to `default` without an error, so check the rendered colours, not only that it parsed.
-- **Draw each diagram once per theme and let CSS pick one.** Render every diagram with `redux-color` into one container and with `redux-dark-color` into a second, then show the container that matches the page, under the same CSS conditions that pick the page's own colours (`@media (prefers-color-scheme: dark)` and the page's `data-theme` attribute, if it has one). Do not redraw on a theme change instead: a host such as the Artifact viewer can set the theme just after load, a redraw started then overlaps the first one (`mermaid.render` runs one diagram at a time and `initialize` is global), and the page ends up with light-theme diagrams, dark text on light boxes, on a dark background. Render with `mermaid.render(id, source)` one diagram at a time, with an id unique across both passes; call `mermaid.initialize` once before each pass. Wait for `document.fonts.ready` before the first render, because labels are measured in the web font.
-- Write `theme: default` and `look: classic` only to match diagrams that already use the old appearance.
+- **A page you write (HTML report, Artifact)**: read [references/html-pages.md](references/html-pages.md) before you write the script. It says how to set the theme, why each diagram is drawn once per theme, and how to check the page.
 
 ## Step 6: Check that it renders
 
-Render every diagram before you hand it over. The newer types are where syntax mistakes happen, and a broken block wastes the reader's time more than a missing one.
-
-Write the diagram to a `.mmd` file in your scratchpad (or another temporary directory) and render it next to it:
+Write each diagram to a `.mmd` file in your scratchpad and render it before you hand it over:
 
 ```bash
 mmdc -i diagram.mmd -o diagram.svg --quiet && echo OK
 ```
 
-A parse error exits non-zero and prints `Parse error on line N` with a caret under the problem. `mmdc` is `@mermaid-js/mermaid-cli` (`npm install -g @mermaid-js/mermaid-cli`, or run it once with `npx -p @mermaid-js/mermaid-cli mmdc`). If it reports `Could not find chrome-headless-shell`, the install skipped puppeteer's browser download; run `npx puppeteer browsers install chrome-headless-shell` once. `mmdc --version` prints the CLI's version, not Mermaid's: the CLI depends on `mermaid` by a caret range, so it runs the newest Mermaid that range allows. To check against the renderer's version (GitHub's, or the one your page pins), install that Mermaid next to the CLI in a temporary directory and render from there:
+`mmdc` is `@mermaid-js/mermaid-cli`; if it reports `Could not find chrome-headless-shell`, run `npx puppeteer browsers install chrome-headless-shell` once. It runs the newest Mermaid its version range allows, not the renderer's. To check against the renderer's version, install that one next to the CLI in a temporary directory:
 
 ```bash
 npm install --prefix <tmp-dir> @mermaid-js/mermaid-cli mermaid@<renderer version>
 <tmp-dir>/node_modules/.bin/mmdc -i diagram.mmd -o diagram.svg --quiet && echo OK
 ```
 
-Parsing is not the same as being readable. Look at the rendered result as an image before you say it is checked: open the `.png` from `mmdc`, or for a page you write, take a screenshot of the page in a browser (Playwright: `page.screenshot`) and read it. For a page with a light and a dark theme, take one screenshot per theme (`colorScheme: 'dark'` and `'light'` in the browser context), and one more after switching the page's theme once it has loaded. In each, check that every label is legible against its background and that no text runs past its box or under a lifeline. A label that overflows is fixed by a line break (`<br/>`) or shorter words, not by a smaller font. An emoji in a label may draw as an empty box where the renderer has no emoji font; write the word instead.
+Then look at the rendered image: every label is legible against its background, and no text runs past its box or under a lifeline. Fix an overflow with a line break (`<br/>`) or shorter words, not a smaller font. Write a word instead of an emoji, which may draw as an empty box.
 
 For a GitHub diagram, also render it as GitHub does, with `-c` pointing at a config file holding `{"theme":"dark"}`, and look at the result on a dark background (`-b '#0d1117'`, PNG output); the light case is `{"theme":"default"}`. On a parse error, fix the line it names from the official page and render again. If `mmdc` is not installed, or you did not look at the rendered image, say that the diagram was not checked, and do not report it as checked.

@@ -6,48 +6,9 @@ description: >-
 
 # Create a GitHub issue
 
-An issue records why the work exists and when it is done; a branch linked to it lets GitHub show the issue, the branch and the PR together.
+The repository's conventions (`AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`) for labels, boards, milestones, assignees and branch names win over the defaults below.
 
-## 0. Read the repository's conventions
-
-Check `AGENTS.md`, `CLAUDE.md` or `CONTRIBUTING.md` for issue labels, project boards, milestones, assignees and the branch naming scheme. They win over the defaults below.
-
-## 1. Check for an existing issue
-
-Search open and closed issues for the same problem before writing a new one:
-
-```bash
-gh issue list --state all --search "<key words>" --limit 10
-```
-
-If one already covers it, tell the user and link it instead of creating a duplicate. If related issues or PRs exist, reference them in the new issue, so that the history stays connected.
-
-## 2. Write the issue
-
-1. Look for templates in `.github/ISSUE_TEMPLATE/`. Pick the one that matches the task (bug, feature, ...), and fill every section it asks for, without adding sections of your own. A template marks what the maintainers need in order to act; an empty section usually brings the issue back with questions.
-2. Write the title as the outcome, not the activity ("CSV export for the orders table", not "Work on CSV").
-3. Keep the body short and non-overlapping: the problem and why it matters, the proposed change, and acceptance criteria that someone else could check. Say each thing once.
-4. Write the body to a temporary file and create the issue:
-
-   ```bash
-   body=$(mktemp)
-   # write the filled template into "$body"
-   gh issue create --title "<title>" --body-file "$body" --assignee @me [--label <label>]
-   ```
-
-   `@me` assigns the authenticated user, so this works for anyone who runs it. Use only labels that already exist (`gh label list`); inventing labels clutters the repository.
-5. Show the result as a Markdown link: `**Issue created:** [owner/repo#123 — title](url)`.
-
-## 3. Create the branch (when work starts now)
-
-Skip this step when the user only wants the issue recorded.
-
-Name the branch `<issue-number>-<short-kebab-description>`, for example `123-csv-export`, unless the repository uses another scheme. Branch from the latest default branch, or from another feature branch when the task explicitly builds on it.
-
-```bash
-gh issue develop <number> --name <number>-<short-description> --base <base-branch> --checkout
-```
-
-`gh issue develop` creates the branch on GitHub, links it to the issue (it then appears under the issue's Development section) and checks it out. If it fails, for example because the remote is not on GitHub, fall back to `git fetch origin && git switch -c <name> origin/<base-branch>`.
-
-Report the issue link and the branch name.
+1. **Check for a duplicate**, open or closed: `gh issue list --state all --search "<key words>" --limit 10`. If one covers it, link it instead of creating another. Reference related issues and PRs in the new one.
+2. **Write the issue** from the matching template in `.github/ISSUE_TEMPLATE/`: fill every section, and add none of your own. The title states the outcome ("CSV export for the orders table", not "Work on CSV"). Without a template, write the problem and why it matters, the proposed change, and acceptance criteria someone else could check.
+3. **Create it** with the body in a `mktemp` file: `gh issue create --title "<title>" --body-file "$body" --assignee @me`. Use only labels that exist (`gh label list`). Show the result as `**Issue created:** [owner/repo#123 — title](url)`.
+4. **Create the branch only when work starts now**: `gh issue develop <number> --name <number>-<short-description> --base <base-branch> --checkout`. It links the branch to the issue. If it fails, use `git switch -c` from `origin/<base-branch>`.

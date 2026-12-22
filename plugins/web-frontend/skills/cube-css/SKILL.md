@@ -1,13 +1,12 @@
 ---
 name: cube-css
-description: Writing and organizing CSS with the CUBE CSS methodology (Composition, Utility, Block, Exception). Use it whenever you write or edit CSS in a project that uses CUBE CSS (signs - grouped class attributes such as class="[ card ] [ flow ]", layers or folders named composition, utility, block and exception, or data-state attributes styled in CSS), decide which layer a rule belongs to, add a composition primitive (stack or flow, cluster, sidebar, switcher, grid, cover, center), add a utility class, or review a block that has grown too large.
+description: >-
+  CUBE CSS (Composition, Utility, Block, Exception): which layer a rule belongs to. Use it when you write or edit CSS in a project with CUBE layers or grouped class attributes such as class="[ card ] [ flow ]", or review a block that has grown too large.
 ---
 
 # CUBE CSS
 
-CUBE CSS is a methodology, not a library: cube.fyi defines it, and each project decides the details (file layout, naming, how layers are declared). This skill is about deciding where a rule belongs.
-
-The repository's own rules come first. Read AGENTS.md (or CLAUDE.md), the stylesheet entry point (its `@layer` order and imports), the stylelint config, and two existing blocks, and follow them.
+The repository's own rules (`AGENTS.md`, `CLAUDE.md`, the linter configuration) and the code next to yours win over this skill. Read the stylesheet entry point (its `@layer` order), the stylelint config and two existing blocks first.
 
 ## Read the source
 
@@ -33,6 +32,4 @@ Work from the top; each layer should leave less for the next.
 
 In HTML, group the classes so each kind is easy to see; cube.fyi recommends `class="[ block ] [ composition ] [ utilities ]"`, but consistency within the project matters more than the delimiter.
 
-## Verify before you hand over
-
-Run the repository's CSS lint (`stylelint` or the `lint` script). Open the changed screen in a browser at a narrow and a wide viewport, and check that the layout holds without horizontal scrolling and that each state you added (`data-state` values) renders. Report what ran; if no browser was available, say that the result was not seen.
+Check the changed screen in a browser at a narrow and a wide viewport, with each state you added; if you could not, say so.

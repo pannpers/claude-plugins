@@ -1,13 +1,12 @@
 ---
 name: web-pwa
-description: Building Progressive Web App features. Use it whenever you create or edit a web app manifest, register or change a service worker, choose a caching strategy (Workbox or hand-written), add offline support, handle a service worker update, make an app installable, or add push notifications, background sync, badging, share target or file handling.
+description: >-
+  Progressive Web App features: manifest, service worker, caching strategy, offline, updates, installability, push notifications. Use it when you create or change any of these.
 ---
 
 # Progressive Web Apps
 
-MDN and web.dev document the APIs. This skill is about the decisions that keep a service worker from serving stale or broken pages, and about checking the result in a real browser.
-
-The repository's own rules come first. Read AGENTS.md (or CLAUDE.md), the manifest, the service worker source and the build plugin that generates it (for example `vite-plugin-pwa` or Workbox), and follow them.
+The repository's own rules (`AGENTS.md`, `CLAUDE.md`, the linter configuration) and the code next to yours win over this skill. Read the manifest, the service worker source and the build plugin that generates it first.
 
 ## Read the source
 
@@ -20,11 +19,11 @@ For Workbox, read the version in `package.json` and its docs at `https://develop
 
 ## Decisions
 
-- **Caching strategy per kind of request.** Precache the app shell built with hashed file names (cache first is safe because the name changes with the content). HTML and API responses that must be current use network first, or stale-while-revalidate when a slightly old answer is acceptable. Never cache authenticated or per-user API responses in a cache shared across users of the device without a reason.
-- **Updates.** A new service worker waits until every tab of the old one is closed. Decide how the app takes the update: prompt the user to reload, or `skipWaiting` with `clients.claim` only when old pages can work with new assets. Changing either silently can mix old HTML with new JavaScript.
-- **Offline** needs a fallback page or state for navigation requests that are not cached, not a browser error.
-- **Installability**: the manifest needs `name`, `icons` (192 and 512 px, plus a maskable icon), `start_url` and `display`. Lighthouse no longer has a PWA category (removed in Lighthouse 12); check installability in the browser's DevTools Application panel.
-- **Push**: ask for notification permission after a user action that explains why, never on page load. Handle an expired subscription on the server.
+- **Caching**: precache the hashed app shell. Never cache per-user API responses in a cache that users of the same device share, without a reason.
+- **Updates**: decide on purpose how the app takes a new service worker: prompt for a reload, or `skipWaiting` with `clients.claim` only when old pages can work with new assets. Changing either silently can mix old HTML with new JavaScript.
+- **Offline**: navigation requests that are not cached get a fallback page or state.
+- **Installability**: Lighthouse has no PWA category any more (removed in 12); check it in the DevTools Application panel. Include a maskable icon.
+- **Push**: ask for permission after a user action that explains why, never on page load. Handle an expired subscription on the server.
 
 ## Verify before you hand over
 

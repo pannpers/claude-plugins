@@ -1,6 +1,7 @@
 ---
 name: design-review
-description: Run a design through review rounds without patching it into a pile of special cases. Use it whenever you draft or revise a software design (a domain model, a spec, an architecture, a data flow) and whenever you answer review objections to one, from people or from other models (Codex, Gemini, a subagent), including "レビューして", "devil's advocate", "指摘に対応して" on a design. It makes you verify the premises with real data and the existing implementation before designing, look for the premise behind several objections before fixing any one of them, and show the count of rules and exceptions before and after each change.
+description: >-
+  Review a design without patching it into special cases: verify its premises with real data and the current implementation, fix the premise behind several objections, and count rules and exceptions. Use it when you draft or revise a software design (domain model, spec, architecture) or answer objections to one ("レビューして", "devil's advocate", "指摘に対応して").
 ---
 
 # Design review

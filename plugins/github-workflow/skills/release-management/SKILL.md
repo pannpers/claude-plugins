@@ -7,50 +7,24 @@ user-invocable: false
 
 # Release
 
-A release is public and hard to take back: once a tag is pushed, people and CI pipelines may already have pulled it. So decide the version carefully, and check what publishing will set off before you push anything.
+A release is hard to take back: once a tag is pushed, people and CI pipelines may already have pulled it.
 
-## 0. Read the repository's release process
+1. **Use the repository's process.** Check `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md` and `RELEASING.md`. If it uses a release tool (release-please, changesets), use that tool; tagging around it leaves its state wrong.
+2. **Choose the version** by Semantic Versioning from every commit since the last tag (`git describe --tags --abbrev=0`): the highest bump any commit requires. Before 1.0.0, follow the project's history for breaking changes. Never reuse or skip a number. Tell the user the version and the commits that decided it.
+3. **Update the version files and `CHANGELOG.md`** where the repository has them, committed as `chore(release): vX.Y.Z`, through a PR if the branch is protected.
+4. **Check what a tag or release triggers** before you push it:
 
-Check `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md` and `RELEASING.md` for a documented process (release branches, a release tool such as release-please or changesets, a changelog format). If the repository uses a release tool, use that tool instead of tagging by hand; tagging around it leaves the tool's state wrong.
+   ```bash
+   grep -rnE "tags:|release:|workflow_run" .github/workflows/
+   ```
 
-## 1. Choose the version
+   Such a workflow may publish packages the moment you push, and a published version usually cannot be replaced. Tell the user what will run, and ask before pushing the tag unless they already said to publish.
+5. **Tag and publish**:
 
-Find the latest release tag (`git describe --tags --abbrev=0`) and read every commit since it (`git log <tag>..HEAD --oneline`). Take the highest bump that any commit requires:
+   ```bash
+   git tag -a vX.Y.Z -m "vX.Y.Z"
+   git push origin vX.Y.Z
+   gh release create vX.Y.Z --verify-tag --title "vX.Y.Z" --generate-notes   # --prerelease for a pre-release
+   ```
 
-| Bump | When |
-|---|---|
-| MAJOR (`v1.2.3` → `v2.0.0`) | A breaking change: removed or renamed public API, changed signatures or defaults, dropped configuration, data changes that clients must follow. Conventional Commits mark these with `!` or a `BREAKING CHANGE:` footer. |
-| MINOR (`v1.2.3` → `v1.3.0`) | New backward-compatible features (`feat`). |
-| PATCH (`v1.2.3` → `v1.2.4`) | Only fixes, performance, docs or internal changes. |
-
-Before 1.0.0, many projects put breaking changes in MINOR; follow the project's history. Pre-releases take a suffix (`-alpha.N`, `-beta.N`, `-rc.N`). Never reuse a version number, and do not skip one: tools that resolve versions assume both.
-
-Tell the user the version you chose and the commits that decided it.
-
-## 2. Update version files and the changelog
-
-Bump the version wherever the repository records it (`package.json`, `pyproject.toml`, `Cargo.toml`, a version constant). If there is a `CHANGELOG.md`, add the release in its existing format. Commit this as `chore(release): vX.Y.Z` on the branch the repository releases from, through a PR if that branch is protected.
-
-## 3. Check what a tag or release triggers
-
-Search the workflows for tag and release triggers:
-
-```bash
-grep -rnE "tags:|release:|workflow_run" .github/workflows/
-```
-
-A workflow that runs on `push: tags` or `release: published` may publish packages (npm, PyPI, a container registry, a schema registry) the moment you push. Tell the user what will run. Unless the user has already said to go ahead with the publish, ask before pushing the tag. A published package version usually cannot be replaced, only deprecated.
-
-## 4. Tag and publish the release
-
-```bash
-git tag -a vX.Y.Z -m "vX.Y.Z"
-git push origin vX.Y.Z
-gh release create vX.Y.Z --verify-tag --title "vX.Y.Z" --generate-notes
-```
-
-- `--generate-notes` builds the notes from the merged PRs since the previous tag. To write the notes yourself, put them in a temporary file (`notes=$(mktemp)`) and pass `--notes-file "$notes"` instead.
-- Add `--prerelease` for pre-release versions.
-- `--verify-tag` stops the release if the tag did not reach the remote.
-
-Confirm with `gh release view vX.Y.Z`, then report the release link, and the status of any publish workflow it started (`gh run list --event push --limit 5`).
+6. **Confirm** with `gh release view vX.Y.Z`, and report the link and the status of any publish workflow it started.

@@ -1,13 +1,12 @@
 ---
 name: web-css
-description: Using modern CSS features and layout correctly, checked against Baseline browser support. Use it whenever you write or edit CSS and choose between Flexbox, Grid and subgrid, use container queries or media queries, logical properties, clamp() fluid sizing, custom properties or @property, colour functions (oklch, color-mix, relative colours), cascade layers, nesting, @scope, :has(), popover, anchor positioning, view transitions, scroll-driven animations or @starting-style, define design tokens, position a popup or menu next to the element that opens it, animate a page or state transition, or replace JavaScript that does what CSS can now do.
+description: >-
+  Modern CSS checked against Baseline browser support. Use it when you write or edit CSS that uses newer features (container queries, @scope, :has(), popover, anchor positioning, view transitions, scroll-driven animations, ...) or replaces JavaScript with CSS.
 ---
 
 # Modern CSS
 
-MDN documents each feature, and web-features (behind webstatus.dev and the Baseline labels on MDN) records where it works. This skill is about choosing a feature and confirming that it works for the browsers the project supports.
-
-The repository's own rules come first. Read AGENTS.md (or CLAUDE.md), the stylelint config, the token file and the browser targets (`browserslist` in `package.json` or `.browserslistrc`, or the build tool's `target`), and follow them.
+The repository's own rules (`AGENTS.md`, `CLAUDE.md`, the linter configuration) and the code next to yours win over this skill. The browser targets are in `browserslist` or the build tool's `target`.
 
 ## Check Baseline before you use a feature
 
@@ -40,14 +39,9 @@ curl -sL https://raw.githubusercontent.com/mdn/content/main/files/<folder>/index
 
 ## Decisions
 
-- **Layout engine**: Flexbox for one direction where the content sets the size (toolbars, wrapping tags); Grid for two dimensions or when the container sets the tracks; subgrid when children of different items must line up with each other.
-- **Container queries or media queries**: a component that appears in containers of different widths responds to its container (`@container`); page-level changes and user preferences (`prefers-reduced-motion`, `prefers-color-scheme`) use `@media`.
-- **Sizing**: let content and intrinsic sizing (`min()`, `max()`, `clamp()`, `auto-fit` with `minmax()`) do the work before adding breakpoints.
-- **Logical properties** (`margin-inline`, `padding-block`, `inset-inline-start`) when the layout must follow writing direction.
-- **Custom properties** carry design tokens and per-instance values; register them with `@property` when they must animate or need a type.
-- **CSS before JavaScript**: positioning popups, state-dependent styling, scroll-linked effects and page transitions often no longer need script. Check Baseline first, and keep keyboard and screen-reader behaviour (see the `web-html-a11y` skill) when replacing a scripted widget.
-- **Motion** respects `prefers-reduced-motion`.
+- A component that appears in containers of different widths responds to its container (`@container`); page-level changes and user preferences use `@media`.
+- Prefer intrinsic sizing (`min()`, `clamp()`, `auto-fit` with `minmax()`) to breakpoints.
+- Popups, state-dependent styling, scroll-linked effects and page transitions often no longer need script. Check Baseline first, and keep keyboard and screen-reader behaviour (`web-html-a11y` skill) when you replace a scripted widget.
+- Motion respects `prefers-reduced-motion`.
 
-## Verify before you hand over
-
-Run the repository's CSS lint. Open the result in a browser at a narrow and a wide viewport, and in each browser engine the project supports when the feature is newly Baseline or an enhancement. Report the Baseline status you found and what you checked; if no browser was available, say so.
+Check the result in a browser at a narrow and a wide viewport, and in each engine the project supports when the feature is newly Baseline or an enhancement. Report the Baseline status you found; if no browser was available, say so.

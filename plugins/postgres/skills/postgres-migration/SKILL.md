@@ -1,13 +1,12 @@
 ---
 name: postgres-migration
-description: Writing PostgreSQL migrations that do not lock out a running application or lose data. Use it whenever you write or review a migration file, or generate one with a tool such as Atlas, golang-migrate, Flyway, Prisma, Alembic or Rails, that adds, drops, renames or retypes a column or table, adds a NOT NULL, unique, foreign-key or check constraint, creates or drops an index, or backfills data, and whenever a migration must run against a table that has traffic.
+description: >-
+  PostgreSQL migrations that do not lock out a running application or lose data. Use it when you write, generate (Atlas, Flyway, Prisma, ...) or review a migration that changes columns, constraints, indexes or existing rows on a table with traffic.
 ---
 
 # PostgreSQL migrations
 
-The PostgreSQL docs say which lock each statement takes. This skill is about writing migrations that keep the running application working, and about checking that before they reach production.
-
-The repository's own rules come first. Read AGENTS.md (or CLAUDE.md) and its migration workflow (where the desired schema lives, how files are generated and hashed, how they are deployed), and follow it. When a tool generates the migration, review the generated SQL with the rules below; tools often choose the blocking form.
+The repository's own migration workflow (`AGENTS.md`, `CLAUDE.md`) wins over this skill. When a tool generates the migration, review the generated SQL with the rules below; tools often choose the blocking form.
 
 ## Read the docs for the server's version
 
@@ -33,8 +32,4 @@ For Atlas, `https://atlasgo.io/llms.txt` lists every page. `atlas migrate lint` 
 
 ## Verify before you hand over
 
-1. Apply the migrations from an empty database and from a copy of the current schema to a real PostgreSQL of the same major version, using the repository's workflow (for example `atlas migrate apply`, then its validate or drift check).
-2. Run the repository's migration lint (`atlas migrate lint`, `squawk`, or its own script) and read every finding.
-3. For each statement on a table with data, name the lock it takes and whether it rewrites or scans the table, from the docs page above, and say so in your report.
-
-Report what ran and its result; if no database was available, say that the migration was not executed.
+Apply the migrations to a real PostgreSQL of the same major version, from an empty database and from a copy of the current schema, and read every finding of the repository's migration lint. For each statement on a table with data, report the lock it takes and whether it rewrites or scans the table, from the docs page above. If no database was available, say that the migration was not executed.
