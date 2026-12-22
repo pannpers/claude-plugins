@@ -1,7 +1,7 @@
 ---
 name: postgres-migration
 description: >-
-  PostgreSQL migrations that do not lock out a running application or lose data. Use it when you write, generate (Atlas, Flyway, Prisma, ...) or review a migration that changes columns, constraints, indexes or existing rows on a table with traffic.
+  PostgreSQL migrations that do not lock out a running application or lose data. Use it when you write, generate (Atlas, Flyway, Prisma, ...) or review a migration that adds, drops, renames or alters a table, column, constraint or index, or changes existing rows.
 ---
 
 # PostgreSQL migrations
