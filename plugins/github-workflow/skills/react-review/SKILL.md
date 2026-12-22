@@ -1,6 +1,7 @@
 ---
 name: react-review
-description: Use this skill for any request to act on review comments left on a GitHub pull request, including the simplest one: "address/handle the review comments on PR #N" ("PR のレビューコメントに対応して"). This also covers narrower or longer versions of that request: triaging comments from humans or bots (CodeRabbit, Copilot), working on a single quoted criticism and proposing how to respond, fixing the valid ones and pushing, and replying in each thread until none is left unanswered. The skill fetches every comment, judges each on its merits, plans the response (and gets the user to approve it, unless the pull request is the assigned work of an autonomous task), then commits, pushes and replies. When review comments drive the work, use this skill instead of the general pull-request or commit skills. Do not use it to review a PR yourself, summarize issue discussions, analyze past review trends, debug CI, or answer GitHub API questions.
+description: >-
+  Act on review comments left on a GitHub pull request, by people or bots: judge each one, plan the response, fix the valid ones, push, and reply in every thread ("PR のレビューコメントに対応して"). Use it instead of pull-request or git-commit-formatter when review comments drive the work, even for a single comment. Not for reviewing a PR yourself or debugging CI.
 ---
 
 # Respond to PR review feedback
