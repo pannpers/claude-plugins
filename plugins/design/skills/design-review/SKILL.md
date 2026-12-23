@@ -22,6 +22,9 @@ Mark each premise verified, or unverified with what would verify it. Do not star
 
 - Count the rules and the exceptions (special cases, flags, per-instance overrides) the design needs. Fewer concepts is not the goal.
 - Things with a different lifecycle, owner or reader are different concepts. Merging them to reduce the concept count moves the difference into exceptions, which is more complex, not less.
+- A proposal that merges or splits concepts states two things, or it is not ready to show:
+  - **The history.** When these concepts were last merged or split, and why (git log, the design document, the owner's comments). If the proposal undoes an earlier decision, name what changed since then. One domain model was merged, split three weeks later and then almost merged again, because the last proposal counted entities and did not read why they had been split.
+  - **What depends on the kind, before and after.** List every attribute, input and enum value whose presence or meaning differs between the kinds ("unset for a snapshot", "here `error` also means not found"). A shorter list is the evidence for the change; a lower number of concepts is not.
 
 ## 3. Answering a review round
 
